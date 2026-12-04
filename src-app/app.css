@@ -1,7 +1,7 @@
 :root { --bg: #0d0d12; --card: #1a1a22; --line: #2a2a35; --txt: #f2f2f5; --dim: #9a9aa5; --acc: #ffc93c; --green: #3ddc84; --red: #ff5a5a; --blue: #4aa8ff; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--txt); font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; text-align: left; }
-#app { max-width: 560px; margin: 0 auto; padding: 12px 12px 90px; }
+#app { max-width: 560px; margin: 0 auto; padding: 12px 12px 110px; }
 .top { display: flex; align-items: center; gap: 10px; padding: 6px 2px 12px; }
 .top .name { font-weight: 700; font-size: 1.05rem; }
 .top .sub { color: var(--dim); font-size: .8rem; }
@@ -32,7 +32,7 @@ input[type=range] { width: 100%; accent-color: var(--acc); }
 #rollWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
 #roll { display: block; }
 .log { background: #111; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: .8rem; white-space: pre-wrap; word-break: break-word; }
-.nav { position: fixed; bottom: 0; left: 0; right: 0; background: #14141b; border-top: 1px solid var(--line); display: flex; max-width: 560px; margin: 0 auto; }
+.nav { position: fixed; bottom: 0; left: 0; right: 0; background: #14141b; border-top: 1px solid var(--line); display: flex; max-width: 560px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
 .nav button { flex: 1; background: none; border: none; color: var(--dim); padding: 10px 2px 12px; font-size: .68rem; cursor: pointer; }
 .nav button.on { color: var(--acc); }
 .nav button span { display: block; font-size: 1.15rem; }
