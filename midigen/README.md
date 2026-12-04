@@ -1,6 +1,10 @@
 # midigen
 
+🌍 [IT](README.md) · [EN](README.en.md) · [ES](README.es.md) · [FR](README.fr.md) · [DE](README.de.md)
+
 Libreria JS (zero dipendenze, ESM) che genera **MIDI editabile** dalle 21 specifiche in `docs/specs/` (estratte dagli articoli Songen). Solo note, griglie, velocity e pitch-bend: niente audio, niente IA inventata.
+
+![Demo dell'app midigen](../media/demo.gif)
 
 ```
 docs/specs/00-INDEX.md   ← leggi prima: indice + regole d'onestà
