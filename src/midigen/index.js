@@ -36,7 +36,7 @@ function progFor(style, rng) {
   }
 }
 
-export function generateSong(style = 'trap', { seed = 1, tonic = 'A1', mode = 'minor', tpl = null, mutes = null, chords: chordsOv = null } = {}) {
+export function generateSong(style = 'trap', { seed = 1, tonic = 'A1', mode = 'minor', tpl = null, mutes = null, chords: chordsOv = null, sections: sectionsOv = null } = {}) {
   if (!STYLES[style]) throw new RangeError('stile sconosciuto: ' + style);
   const { bpm, template: tplDefault } = STYLES[style];
   const rng = mulberry32(seed);
@@ -45,7 +45,7 @@ export function generateSong(style = 'trap', { seed = 1, tonic = 'A1', mode = 'm
   const chords = chordsOv || (prog.shape
     ? prog.shape.degrees.map(d => ({ root: [0,2,3,5,7,8,10][(d - 1) % 7], q: 'm7' }))
     : prog.chords);
-  const sections = template(tpl || tplDefault, bpm <= 90);
+  const sections = sectionsOv || template(tpl || tplDefault, bpm <= 90);
   if (mutes) sections.forEach((s, i) => { const m = mutes[i]; if (m) for (const k in m) s.on[k] = m[k]; });
   const totalBars = sections.reduce((a, s) => a + s.bars, 0);
   const barChords = Array.from({ length: totalBars }, (_, i) => i % chords.length);
