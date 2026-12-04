@@ -33,11 +33,12 @@ Everything stays on your device. Generated MIDI and audio never leave the browse
 
 ## Changelog
 
-- **2026-12-04 — v4**: genre Blend (+Blend pill: drums, bass, chords, lead and progression picked from multiple genres, averaged BPM); multi-format audio export with MP3 default (128 kbps offline encoder) plus WAV; APK in `dist/`.
-- **2026-12-04 — v3**: Complete UI rewrite (Create rings, feel wheel, genres, mixer, editable piano roll, arrange, song, export, library); per-track timbres with per-style character; custom sections survive rebuilds; demo GIF + screenshot; APK build.
-- **2026-12-04 — audio engine**: real WebAudio engine (drum Kits A/B, 808/Sub/Pluck bass, Saw/Pluck/Soft/Strings leads, Stab/Pad/Keys chords); style-switch fixes; safe-area nav.
-- **2026-12-04 — base**: BoduareLabs © standard layout (root app, PWA shell, android/ios wrappers, APK build on CI); READMEs in 5 languages; Gradle/AGP/Kotlin toolchain fixes.
-- **Engine**: zero-dependency JS library built on 21 built-in music specs — 8 seeded deterministic styles, progressions, drums, 808 bass, melodies, arrangement, SMF writer (`npm test`, 100 asserts, `.mid` examples).
+- 12/4/2026 — first upload: JS engine, root README, demo GIF, READMEs in 5 languages.
+- 12/4/2026 — BoduareLabs © standard layout (root app, PWA shell, android/ios wrappers, APK build on CI); Gradle 8.10.2, AGP, JVM 17 toolchain fixes.
+- 12/4/2026 — real WebAudio engine (drum Kits A/B, 808/Sub/Pluck bass, Saw/Pluck/Soft/Strings leads, Stab/Pad/Keys chords); style-switch fixes; safe-area nav.
+- 12/4/2026 — complete UI rewrite (Create rings, feel wheel, genres, mixer, editable piano roll, arrange, song, export, library); per-track timbres with per-style character; custom sections survive rebuilds; APK build; demo GIF + screenshot.
+- 12/4/2026 — v4: genre Blend (+Blend pill, averaged BPM), MP3 default (128 kbps offline encoder) or WAV export, APK in `dist/`, release v4.
+- 12/4/2026 — README cleanup: Monterey/Trashcan section removed, dated history added, BoduareLabs © everywhere.
 
 ## License
 

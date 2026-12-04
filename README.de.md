@@ -33,11 +33,12 @@ Alles bleibt auf deinem Gerät. Erzeugte MIDI- und Audiodaten verlassen nie den 
 
 ## Verlauf
 
-- **2026-12-04 — v4**: Genre-Blend (+Blend-Pille: Drums, Bass, Akkorde, Lead und Progression aus mehreren Genres, mittleres BPM); Multiformat-Audioexport mit MP3 als Standard (Offline-Encoder 128 kbps) + WAV; APK in `dist/`.
-- **2026-12-04 — v3**: komplett neu gestaltete UI (Create-Ringe, Feel-Rad, Genres, Mixer, editierbare Piano-Roll, Arrange, Song, Export, Bibliothek); Timbres pro Spur mit Charakter pro Stil; Custom-Sections überleben Rebuilds; Demo-GIF + Screenshot; APK-Build.
-- **2026-12-04 — Audio-Engine**: echte WebAudio-Engine (Kit A/B, Bass 808/Sub/Pluck, Leads Saw/Pluck/Soft/Strings, Akkorde Stab/Pad/Keys); Style-Wechsel-Fixes; Safe-Area-Nav.
-- **2026-12-04 — Basis**: Standard-Layout von BoduareLabs © (App in Root, PWA-Shell, android/ios-Wrapper, APK-Build per CI); READMEs in 5 Sprachen; Gradle/AGP/Kotlin-Fixes.
-- **Engine**: abhängigkeitsfreie JS-Bibliothek auf Basis von 21 integrierten Musik-Spezifikationen — 8 deterministische Styles mit Seed, Progressionen, Drums, 808-Bass, Melodien, Arrangement, SMF-Writer (`npm test`, 100 Asserts, `.mid`-Beispiele).
+- 12/4/2026 — erster Upload: JS-Engine, Root-README, Demo-GIF, READMEs in 5 Sprachen.
+- 12/4/2026 — Standard-Layout von BoduareLabs © (App in Root, PWA-Shell, android/ios-Wrapper, APK-Build per CI); Gradle-8.10.2-/AGP-/JVM-17-Fixes.
+- 12/4/2026 — echte WebAudio-Engine (Kit A/B, Bass 808/Sub/Pluck, Leads Saw/Pluck/Soft/Strings, Akkorde Stab/Pad/Keys); Style-Wechsel-Fixes; Safe-Area-Nav.
+- 12/4/2026 — komplett neu gestaltete UI (Create-Ringe, Feel-Rad, Genres, Mixer, editierbare Piano-Roll, Arrange, Song, Export, Bibliothek); Timbres pro Spur; Sections sicher; APK-Build; Demo-GIF + Screenshot.
+- 12/4/2026 — v4: Genre-Blend (+Blend-Pille, mittleres BPM), MP3 als Standard (Offline-Encoder 128 kbps) oder WAV, APK in `dist/`, Release v4.
+- 12/4/2026 — README-Bereinigung: Monterey/Trashcan-Teil entfernt, datierter Verlauf, BoduareLabs © überall.
 
 ## Lizenz
 

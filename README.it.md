@@ -33,11 +33,12 @@ Tutto resta sul tuo dispositivo. MIDI e audio generati non lasciano mai il brows
 
 ## Cronologia
 
-- **2026-12-04 — v4**: Blend dei generi (pill +Blend: batteria, basso, accordi, lead e progressione pescati da più generi, BPM medio); export audio multiformato con MP3 di default (encoder offline 128 kbps) + WAV; APK in `dist/`.
-- **2026-12-04 — v3**: UI completamente ridisegnata (anelli Create, ruota feel, generi, mixer, piano roll editabile, arrange, song, export, library); timbri per track con carattere per stile; le sezioni custom sopravvivono al rebuild; GIF demo + screenshot; build APK.
-- **2026-12-04 — motore audio**: vero motore WebAudio (kit A/B, basso 808/Sub/Pluck, lead Saw/Pluck/Soft/Strings, accordi Stab/Pad/Keys); fix cambio stile; nav safe-area.
-- **2026-12-04 — base**: layout standard BoduareLabs © (app in root, shell PWA, wrapper android/ios, build APK su CI); README in 5 lingue; fix toolchain Gradle/AGP/Kotlin.
-- **Motore**: libreria JS senza dipendenze costruita su 21 specifiche musicali integrate — 8 stili deterministici con seed, progressioni, batterie, basso 808, melodie, arrangiamento, writer SMF (`npm test`, 100 assert, esempi `.mid`).
+- 12/4/2026 — primo upload: motore JS, README root, GIF demo, README in 5 lingue.
+- 12/4/2026 — layout standard BoduareLabs © (app in root, shell PWA, wrapper android/ios, build APK su CI); fix toolchain Gradle 8.10.2, AGP, JVM 17.
+- 12/4/2026 — vero motore WebAudio (kit A/B, basso 808/Sub/Pluck, lead Saw/Pluck/Soft/Strings, accordi Stab/Pad/Keys); fix cambio stile; nav safe-area.
+- 12/4/2026 — UI completamente ridisegnata (anelli Create, ruota feel, generi, mixer, piano roll editabile, arrange, song, export, library); timbri per track con carattere per stile; sezioni custom al sicuro; build APK; GIF demo + screenshot.
+- 12/4/2026 — v4: Blend dei generi (pill +Blend, BPM medio), MP3 di default (encoder offline 128 kbps) o WAV, APK in `dist/`, release v4.
+- 12/4/2026 — pulizia README: sezione Monterey/Trashcan rimossa, cronologia datata, BoduareLabs © ovunque.
 
 ## Licenza
 
