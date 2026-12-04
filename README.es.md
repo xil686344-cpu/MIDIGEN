@@ -6,12 +6,12 @@
 
 ![Demo de midigen: crea, ajusta acordes, toca el piano roll, exporta](docs/demo-midigen.gif)
 
-Generador MIDI local a partir de especificaciones Songen: librería JS sin dependencias + app móvil offline — presets trap, drill, disco, pluggnb, house, cinematic, soul y boombap, rueda feel, piano roll editable, exportación de `.mid` reales y WAV. Todos los datos quedan en tu dispositivo. Funciona en **Mac, PC, iOS y Android**. ★ BoduareLabs ©.
+Generador MIDI local a partir de especificaciones Songen: librería JS sin dependencias + app móvil offline — 8 presets de estilo con sus sonoridades, rueda feel + géneros, mezclador, piano roll editable, secciones arreglables, exportación de `.mid` reales y WAV. Todos los datos quedan en tu dispositivo. Funciona en **Mac, PC, iOS y Android**. ★ BoduareLabs ©.
 
 ## Funciones
 
 - 🎹 8 presets de estilo (trap, drill, disco, pluggnb, house, cinematic, soul, boombap) construidos desde 21 especificaciones Songen — con semilla, deterministas
-- 🎛 Rueda feel, tempo/key/swing/humanize, rejilla 4×4 para regenerar acordes, plantillas arrange con muteos
+- 🎛 Rueda feel + géneros, tempo/key/swing/humanize, rejilla 4×4, mezclador (faders, muteos, timbres), secciones con split/extend, piano roll con undo
 - 🎼 Piano roll editable (tap = añadir/quitar), export `.mid` real + WAV vía WebAudio
 - 📚 Librería JS (`src/midigen/`): progresiones, baterías, bajo 808, melodías, arreglo, writer SMF — `npm test`, 100 asserts
 
