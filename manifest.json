@@ -1,0 +1,15 @@
+{
+ "name": "★ midigen",
+ "short_name": "midigen",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#101014",
+ "theme_color": "#F5A623",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
