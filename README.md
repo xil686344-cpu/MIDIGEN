@@ -6,13 +6,13 @@
 
 ![midigen demo: create, tweak chords, play the piano roll, export](docs/demo-midigen.gif)
 
-Local MIDI generator from Songen specs: zero-dependency JS library plus offline mobile app — 8 style presets with their own sonorities, feel wheel + genres, sound mixer, editable piano roll, arrange sections, real `.mid` and WAV export. All data stays on your device. Runs on **Mac, PC, iOS and Android**. ★ BoduareLabs ©.
+Local MIDI generator from Songen specs: zero-dependency JS library plus offline mobile app — 8 style presets with their own sonorities, feel wheel + genres, sound mixer, editable piano roll, arrange sections, real `.mid`, MP3 and WAV export. All data stays on your device. Runs on **Mac, PC, iOS and Android**. ★ BoduareLabs ©.
 
 ## Features
 
 - 🎹 8 style presets (trap, drill, disco, pluggnb, house, cinematic, soul, boombap) built from 21 Songen specs — seeded and deterministic
-- 🎛 Feel wheel + genre browser, tempo/key/swing/humanize, 4×4 chord grid, sound mixer (faders, mutes, timbres), sections with split/extend, piano roll with undo
-- 🎼 Editable piano roll (tap = add/remove), real `.mid` export plus WebAudio-synthesized WAV
+- 🎛 Feel wheel + genre browser with Blend, tempo/key/swing/humanize, 4×4 chord grid, sound mixer (faders, mutes, timbres), sections with split/extend, piano roll with undo
+- 🎼 Editable piano roll (tap = add/remove), real `.mid` export plus MP3 (default) or WAV, synthesized with WebAudio
 - 📚 JS library (`src/midigen/`): progressions, drums, 808 bass, melodies, arrangement, SMF writer — `npm test`, 100 asserts
 
 ## Quick start
@@ -24,20 +24,20 @@ cd midigen
 
 1. Open `index.html` (or `python3 server.py`).
 2. Create: pick a genre, spin the feel wheel, press play.
-3. Export: save the real `.mid` or the WAV. Library: `node examples/make-examples.mjs`, `npm test`.
+3. Export: save the real `.mid`, the MP3 or the WAV. Library: `node examples/make-examples.mjs`, `npm test`.
 
 ## Privacy
 
 Everything stays on your device. Generated MIDI and audio never leave the browser.
 
-## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
 
-Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+## Changelog
 
-- **Browser**: on Monterey use up-to-date Chrome or Firefox (Safari 16 is fine for basics; WebAudio preview works best on Chrome). Everything runs locally: open `index.html` or run `python3 server.py 808X`, then http://localhost:808X.
-- **Audio**: preview and WAV export run on WebAudio, 100% on-device. No account, no cloud.
-- **Installable and offline**: on iPhone/Android Share → Add to Home; on Mac/PC it works as an offline page. No account, no cloud.
-- **WORKAROUND ports**: if the port is busy change it (`python3 server.py 8085`) or quit the other app — the Trashcan Pack uses 8081–8098.
+- **2026-12-04 — v4**: genre Blend (+Blend pill: drums, bass, chords, lead and progression picked from multiple genres, averaged BPM); multi-format audio export with MP3 default (128 kbps offline encoder) plus WAV; APK in `dist/`.
+- **2026-12-04 — v3**: Songen-style UI rewrite (Create rings, feel wheel, genres, mixer, editable piano roll, arrange, song, export, library); per-track timbres with per-style character; custom sections survive rebuilds; demo GIF + screenshot; APK build.
+- **2026-12-04 — audio engine**: real WebAudio engine (drum Kits A/B, 808/Sub/Pluck bass, Saw/Pluck/Soft/Strings leads, Stab/Pad/Keys chords); style-switch fixes; safe-area nav.
+- **2026-12-04 — base**: BoduareLabs layout (root app, PWA shell, android/ios wrappers, APK build on CI); READMEs in 5 languages; Gradle/AGP/Kotlin toolchain fixes.
+- **Engine**: zero-dependency JS library from 21 Songen specs — 8 seeded deterministic styles, progressions, drums, 808 bass, melodies, arrangement, SMF writer (`npm test`, 100 asserts, `.mid` examples).
 
 ## License
 
