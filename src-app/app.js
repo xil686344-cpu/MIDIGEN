@@ -6,6 +6,7 @@ import { genMemorable } from '../src/midigen/melody.js';
 import { TRAP_LOOPS, DRILL_COLORS, PLUGGNB_SHAPES, SOUL_LOOPS, DARK_LOOPS, WAVY_LOOPS, CINEMATIC_LOOPS, EMOTIONS } from '../src/midigen/progressions.js';
 import { generateSong, STYLES } from '../src/midigen/index.js';
 import { writeMidi } from '../src/midigen/smf.js';
+import { createEngine } from './audio.js';
 
 const $ = id => document.getElementById(id);
 const STEP = TICKS_PER_STEP; // 120
@@ -89,47 +90,16 @@ function allEvents() {
 }
 
 // ---------- audio ----------
-let AC = null, noiseBuf = null, schedTimer = null;
+let AC = null, ENG = null, schedTimer = null;
 function actx() {
-  if (!AC) {
-    AC = new (window.AudioContext || window.webkitAudioContext)();
-    noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
   return AC;
 }
-const mf = m => 440 * Math.pow(2, (m - 69) / 12);
-function vKick(c, t, v) {
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
-  g.gain.setValueAtTime(0.9 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-  o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.3);
-}
-function vNoise(c, t, v, type, freq, dur) {
-  const s = c.createBufferSource(); s.buffer = noiseBuf;
-  const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq;
-  const g = c.createGain(); g.gain.setValueAtTime(0.5 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
-}
-function vTone(c, t, midi, dur, v, type, cutoff) {
-  const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
-  o.type = type; o.frequency.value = mf(midi); f.type = 'lowpass'; f.frequency.value = cutoff;
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4 * v, t + 0.02);
-  g.gain.setValueAtTime(0.4 * v, t + Math.max(0.02, dur - 0.05)); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(f).connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
-}
-function scheduleEv(c, dest, e, t, durSec) {
-  const v = e.vel / 100;
-  if (e.drum) {
-    if (e.midi === 36) vKick(c, t, v);
-    else if (e.midi === 38) vNoise(c, t, v, 'bandpass', 1800, 0.18);
-    else if (e.midi === 39) vNoise(c, t, v, 'bandpass', 2400, 0.22);
-    else if (e.midi === 46) vNoise(c, t, v * 0.8, 'highpass', 7000, 0.3);
-    else vNoise(c, t, v * 0.7, 'highpass', 7500, 0.06);
-  } else if (e.track === 'bass') vTone(c, t, e.midi, durSec, v, 'triangle', 900);
-  else if (e.track === 'chords') { vTone(c, t, e.midi, durSec, v * 0.7, 'sawtooth', 1200); }
-  else vTone(c, t, e.midi, durSec, v, 'square', 2600);
+function keepPlaying(fn) {
+  const was = S.playing;
+  if (was) stopPlay();
+  fn();
+  if (was) playSong();
 }
 function stopPlay() {
   if (schedTimer) clearInterval(schedTimer);
@@ -140,6 +110,7 @@ function stopPlay() {
 function playSong() {
   stopPlay();
   const c = actx();
+  ENG = createEngine(c); ENG.reset();
   const bpm = effBpm(), spt = 60 / bpm / 480; // sec per tick
   const evs = allEvents();
   const t0 = c.currentTime + 0.15;
@@ -149,7 +120,7 @@ function playSong() {
     if (!AC) return;
     const ahead = c.currentTime + 0.6;
     while (i < evs.length && t0 + evs[i].tick * spt < ahead) {
-      scheduleEv(c, null, evs[i], Math.max(t0, t0 + evs[i].tick * spt), evs[i].dur * spt);
+      ENG.voice(S.song.style, evs[i].track, evs[i], Math.max(t0, t0 + evs[i].tick * spt), evs[i].dur * spt);
       i++;
     }
     if (i >= evs.length && c.currentTime > t0 + endTick * spt + 0.5) stopPlay();
@@ -183,27 +154,9 @@ async function exportWav() {
   const endSec = (evs.length ? evs[evs.length - 1].tick : 0) * spt + 1.5;
   const sr = 44100;
   const oc = new OfflineAudioContext(2, Math.ceil(endSec * sr), sr);
-  noiseBuf = oc.createBuffer(1, sr, sr);
-  const d = noiseBuf.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  const keepAC = AC; AC = oc;
-  const master = oc.createGain(); master.gain.value = 0.8; master.connect(oc.destination);
-  // riusa i voice-builder sul contesto offline
-  const realNoise = noiseBuf;
-  for (const e of evs) {
-    const t = e.tick * spt, dur = e.dur * spt, v = e.vel / 100;
-    if (e.drum) {
-      if (e.midi === 36) vKick(oc, t, v);
-      else if (e.midi === 38) vNoise(oc, t, v, 'bandpass', 1800, 0.18);
-      else if (e.midi === 39) vNoise(oc, t, v, 'bandpass', 2400, 0.22);
-      else if (e.midi === 46) vNoise(oc, t, v * 0.8, 'highpass', 7000, 0.3);
-      else vNoise(oc, t, v * 0.7, 'highpass', 7500, 0.06);
-    } else if (e.track === 'bass') vTone(oc, t, e.midi, dur, v, 'triangle', 900);
-    else if (e.track === 'chords') vTone(oc, t, e.midi, dur, v * 0.7, 'sawtooth', 1200);
-    else vTone(oc, t, e.midi, dur, v, 'square', 2600);
-  }
+  const eng = createEngine(oc); eng.reset();
+  for (const e of evs) eng.voice(S.song.style, e.track, e, e.tick * spt, e.dur * spt);
   const buf = await oc.startRendering();
-  AC = keepAC;
   download(URL.createObjectURL(new Blob([encodeWav(buf)], { type: 'audio/wav' })), S.name.replace(/\s+/g, '-').toLowerCase() + '.wav');
   $('exportLog').textContent = `WAV: ${endSec.toFixed(1)}s, 44.1kHz stereo`;
 }
@@ -253,8 +206,8 @@ function vCreate() {
       <button class="cta" id="genBtn">✨ Generate</button>
       <button class="chip" id="keepBtn">🔒 Keep: seed ${S.seed}</button>
     </div><p style="margin-top:8px">Seed ${S.seed} · ${S.song.prog} · ${S.song.tracks.lead.length} note lead</p></div>`;
-  $('screen').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.style = b.dataset.g; S.name = ''; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear(); buildSong(); render(); });
-  $('genBtn').onclick = () => { S.seed = 1 + Math.floor(Math.random() * 9999); S.name = ''; buildSong(); render(); };
+  $('screen').querySelectorAll('[data-g]').forEach(b => b.onclick = () => keepPlaying(() => { S.style = b.dataset.g; S.name = ''; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear(); buildSong(); render(); }));
+  $('genBtn').onclick = () => keepPlaying(() => { S.seed = 1 + Math.floor(Math.random() * 9999); S.name = ''; buildSong(); render(); });
   drawWheel();
 }
 function drawWheel() {
@@ -275,7 +228,7 @@ function drawWheel() {
     const dx = (e.clientX - r.left) * (300 / r.width) - cx, dy = (e.clientY - r.top) * (300 / r.height) - cy;
     let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += Math.PI * 2;
     const i = Math.round(a / (Math.PI * 2) * GENRES.length) % GENRES.length;
-    S.style = GENRES[i][0]; S.name = ''; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear(); buildSong(); render();
+    S.style = GENRES[i][0]; keepPlaying(() => { S.name = ''; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear(); buildSong(); render(); });
   };
 }
 // --- shape ---
