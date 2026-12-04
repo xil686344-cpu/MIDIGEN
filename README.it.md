@@ -36,12 +36,12 @@ Tutto resta sul tuo dispositivo. MIDI e audio generati non lasciano mai il brows
 - **2026-12-04 — v4**: Blend dei generi (pill +Blend: batteria, basso, accordi, lead e progressione pescati da più generi, BPM medio); export audio multiformato con MP3 di default (encoder offline 128 kbps) + WAV; APK in `dist/`.
 - **2026-12-04 — v3**: UI completamente ridisegnata (anelli Create, ruota feel, generi, mixer, piano roll editabile, arrange, song, export, library); timbri per track con carattere per stile; le sezioni custom sopravvivono al rebuild; GIF demo + screenshot; build APK.
 - **2026-12-04 — motore audio**: vero motore WebAudio (kit A/B, basso 808/Sub/Pluck, lead Saw/Pluck/Soft/Strings, accordi Stab/Pad/Keys); fix cambio stile; nav safe-area.
-- **2026-12-04 — base**: layout BoduareLabs (app in root, shell PWA, wrapper android/ios, build APK su CI); README in 5 lingue; fix toolchain Gradle/AGP/Kotlin.
+- **2026-12-04 — base**: layout standard BoduareLabs © (app in root, shell PWA, wrapper android/ios, build APK su CI); README in 5 lingue; fix toolchain Gradle/AGP/Kotlin.
 - **Motore**: libreria JS senza dipendenze costruita su 21 specifiche musicali integrate — 8 stili deterministici con seed, progressioni, batterie, basso 808, melodie, arrangiamento, writer SMF (`npm test`, 100 assert, esempi `.mid`).
 
 ## Licenza
 
-**MIT © 2026 BoduareLabs** — testo completo in [`LICENSE`](LICENSE).
+**MIT © 2026 BoduareLabs ©** — testo completo in [`LICENSE`](LICENSE).
 
 
 

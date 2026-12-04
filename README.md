@@ -36,12 +36,12 @@ Everything stays on your device. Generated MIDI and audio never leave the browse
 - **2026-12-04 — v4**: genre Blend (+Blend pill: drums, bass, chords, lead and progression picked from multiple genres, averaged BPM); multi-format audio export with MP3 default (128 kbps offline encoder) plus WAV; APK in `dist/`.
 - **2026-12-04 — v3**: Complete UI rewrite (Create rings, feel wheel, genres, mixer, editable piano roll, arrange, song, export, library); per-track timbres with per-style character; custom sections survive rebuilds; demo GIF + screenshot; APK build.
 - **2026-12-04 — audio engine**: real WebAudio engine (drum Kits A/B, 808/Sub/Pluck bass, Saw/Pluck/Soft/Strings leads, Stab/Pad/Keys chords); style-switch fixes; safe-area nav.
-- **2026-12-04 — base**: BoduareLabs layout (root app, PWA shell, android/ios wrappers, APK build on CI); READMEs in 5 languages; Gradle/AGP/Kotlin toolchain fixes.
+- **2026-12-04 — base**: BoduareLabs © standard layout (root app, PWA shell, android/ios wrappers, APK build on CI); READMEs in 5 languages; Gradle/AGP/Kotlin toolchain fixes.
 - **Engine**: zero-dependency JS library built on 21 built-in music specs — 8 seeded deterministic styles, progressions, drums, 808 bass, melodies, arrangement, SMF writer (`npm test`, 100 asserts, `.mid` examples).
 
 ## License
 
-**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
+**MIT © 2026 BoduareLabs ©** — full text in [`LICENSE`](LICENSE).
 
 
 

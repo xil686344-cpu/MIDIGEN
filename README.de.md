@@ -36,12 +36,12 @@ Alles bleibt auf deinem Gerät. Erzeugte MIDI- und Audiodaten verlassen nie den 
 - **2026-12-04 — v4**: Genre-Blend (+Blend-Pille: Drums, Bass, Akkorde, Lead und Progression aus mehreren Genres, mittleres BPM); Multiformat-Audioexport mit MP3 als Standard (Offline-Encoder 128 kbps) + WAV; APK in `dist/`.
 - **2026-12-04 — v3**: komplett neu gestaltete UI (Create-Ringe, Feel-Rad, Genres, Mixer, editierbare Piano-Roll, Arrange, Song, Export, Bibliothek); Timbres pro Spur mit Charakter pro Stil; Custom-Sections überleben Rebuilds; Demo-GIF + Screenshot; APK-Build.
 - **2026-12-04 — Audio-Engine**: echte WebAudio-Engine (Kit A/B, Bass 808/Sub/Pluck, Leads Saw/Pluck/Soft/Strings, Akkorde Stab/Pad/Keys); Style-Wechsel-Fixes; Safe-Area-Nav.
-- **2026-12-04 — Basis**: BoduareLabs-Layout (App in Root, PWA-Shell, android/ios-Wrapper, APK-Build per CI); READMEs in 5 Sprachen; Gradle/AGP/Kotlin-Fixes.
+- **2026-12-04 — Basis**: Standard-Layout von BoduareLabs © (App in Root, PWA-Shell, android/ios-Wrapper, APK-Build per CI); READMEs in 5 Sprachen; Gradle/AGP/Kotlin-Fixes.
 - **Engine**: abhängigkeitsfreie JS-Bibliothek auf Basis von 21 integrierten Musik-Spezifikationen — 8 deterministische Styles mit Seed, Progressionen, Drums, 808-Bass, Melodien, Arrangement, SMF-Writer (`npm test`, 100 Asserts, `.mid`-Beispiele).
 
 ## Lizenz
 
-**MIT © 2026 BoduareLabs** — Volltext in [`LICENSE`](LICENSE).
+**MIT © 2026 BoduareLabs ©** — Volltext in [`LICENSE`](LICENSE).
 
 
 
