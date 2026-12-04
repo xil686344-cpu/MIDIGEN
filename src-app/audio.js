@@ -1,7 +1,7 @@
 // audio.js — motore audio v3: timbri per track selezionabili + carattere per stile.
 // Voci: drums kit A/B, bass 808/Sub/Pluck, lead Saw/Pluck/Soft/Strings,
 // chords Stab/Pad/Keys. Gain+mute+reverb per track, master volume + clipper.
-import { mulberry32 } from '../src/midigen/core.js';
+import { mulberry32 } from '../src/MIDIGEN/core.js';
 
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 

@@ -1,4 +1,4 @@
-# Android - midigen
+# Android - MIDIGEN
 
 IT: app WebView offline, zero dipendenze. Sorgenti in `android/`, i file web restano in root (single source).
 
@@ -12,4 +12,4 @@ cd android && gradle assembleDebug
 
 EN: offline WebView app, zero deps. Run copy-www.sh first, then assembleDebug. APK is a build product (Actions artifacts), not committed to git.
 
-BoduareLabs (c)
+BoduareLabs ©

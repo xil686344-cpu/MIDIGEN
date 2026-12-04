@@ -1,11 +1,11 @@
-// midigen app v3 — UI stile Songen sopra l'engine. Solo presentazione è INTERPRETAZIONE.
-import { nameToMidi, midiToName, snapToScale, mulberry32, TICKS_PER_STEP } from '../src/midigen/core.js';
-import { chordTones, voiceSustained } from '../src/midigen/chords.js';
-import { genMemorable } from '../src/midigen/melody.js';
-import { TRAP_LOOPS, DRILL_COLORS, PLUGGNB_SHAPES, SOUL_LOOPS, DARK_LOOPS, WAVY_LOOPS, CINEMATIC_LOOPS } from '../src/midigen/progressions.js';
-import { template, byEar } from '../src/midigen/arrangement.js';
-import { generateSong, STYLES } from '../src/midigen/index.js';
-import { writeMidi } from '../src/midigen/smf.js';
+// MIDIGEN app v3 — UI sopra l'engine.
+import { nameToMidi, midiToName, snapToScale, mulberry32, TICKS_PER_STEP } from '../src/MIDIGEN/core.js';
+import { chordTones, voiceSustained } from '../src/MIDIGEN/chords.js';
+import { genMemorable } from '../src/MIDIGEN/melody.js';
+import { TRAP_LOOPS, DRILL_COLORS, PLUGGNB_SHAPES, SOUL_LOOPS, DARK_LOOPS, WAVY_LOOPS, CINEMATIC_LOOPS } from '../src/MIDIGEN/progressions.js';
+import { template, byEar } from '../src/MIDIGEN/arrangement.js';
+import { generateSong, STYLES } from '../src/MIDIGEN/index.js';
+import { writeMidi } from '../src/MIDIGEN/smf.js';
 import { createEngine, STYLE_SOUND, TIMBRES } from './audio.js';
 
 const $ = id => document.getElementById(id);
@@ -266,7 +266,7 @@ function encodeMp3(buf) {
   if (e.length) parts.push(new Uint8Array(e.buffer, e.byteOffset, e.length));
   return new Blob(parts, { type: 'audio/mpeg' });
 }
-function fname() { return (S.name || 'midigen').replace(/\s+/g, '-').toLowerCase(); }
+function fname() { return (S.name || 'MIDIGEN').replace(/\s+/g, '-').toLowerCase(); }
 function encodeWav(buf) {
   const n = buf.length, ch = 2, sr = buf.sampleRate, bytes = 44 + n * ch * 2;
   const ab = new ArrayBuffer(bytes), v = new DataView(ab);
@@ -846,7 +846,7 @@ function vArrange() {
   $('screen').innerHTML = topBar('Turn your loop into a song', {}) + `
   <p class="dim">Keep your loop. Give it a beginning, a journey and an ending.</p>
   <div class="card"><b>Generate structure</b><div class="blocks purp" id="blkGen"></div>
-    <p class="dim">Let midigen shape your loop into a full song <span class="load" id="goGen">→</span></p></div>
+    <p class="dim">Let MIDIGEN shape your loop into a full song <span class="load" id="goGen">→</span></p></div>
   <div class="card"><b>Use premade template</b>
     <div class="row"><select id="tplSel">${['one-loop', 'pop', 'trap', 'edm'].map(t => `<option${t === S.tpl && !S.sections ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
     <div class="blocks teal" id="blkTpl"></div>
@@ -1054,7 +1054,7 @@ function openSettings() {
   sh.innerHTML = `<div class="sheetCard"><b>Settings</b>
   <div class="srow"><span>Volume</span><input type="range" id="sVol" min="0" max="125" value="${Math.round(S.settings.volume * 100)}"></div>
   <div class="srow"><span>Reverb</span><input type="range" id="sVerb" min="0" max="100" value="${Math.round(S.settings.verb * 100)}"></div>
-  <p class="dim">midigen · MIDI locale, zero cloud · BoduareLabs ©</p>
+  <p class="dim">MIDIGEN · MIDI locale, zero cloud · BoduareLabs ©</p>
   <button class="cta big" id="sheetX">Chiudi</button></div>`;
   $('sVol').oninput = e => { S.settings.volume = +e.target.value / 100; persistSettings(); };
   $('sVerb').oninput = e => { S.settings.verb = +e.target.value / 100; persistSettings(); };

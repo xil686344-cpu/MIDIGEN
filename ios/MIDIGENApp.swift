@@ -1,9 +1,9 @@
 import SwiftUI
 import WebKit
 
-/// midigen (BoduareLabs) - WKWebView offline. Aggiungi root (index.html) come folder "www" in Xcode.
+/// MIDIGEN (BoduareLabs ©) - WKWebView offline. Aggiungi root (index.html) come folder "www" in Xcode.
 @main
-struct MidigenApp: App {
+struct MIDIGENApp: App {
   var body: some Scene { WindowGroup { WebContent() } }
 }
 struct WebContent: UIViewRepresentable {

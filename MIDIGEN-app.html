@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>midigen app</title>
+<title>MIDIGEN app</title>
 <style>
 :root { --bg: #0b0b10; --card: #16161d; --line: #26262f; --txt: #f2f2f5; --dim: #9a9aa5; --acc: #f5b32b; --green: #3ddc84; --red: #ff5a5a; --blue: #4aa8ff; --purp: #a855f7; --teal: #2dd4bf; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1007,7 +1007,7 @@ function writeMidi({ bpm = 140, tracks = [], timeSig = [4, 4] }) {
   // tempo track
   const mpq = Math.round(60000000 / bpm);
   let tempo = [0x00, 0xFF, 0x51, 0x03, (mpq >> 16) & 0xFF, (mpq >> 8) & 0xFF, mpq & 0xFF,
-    0x00, 0xFF, 0x58, 0x04, timeSig[0], 2, 24, 8, ...text(0x03, 'midigen')];
+    0x00, 0xFF, 0x58, 0x04, timeSig[0], 2, 24, 8, ...text(0x03, 'MIDIGEN')];
   tempo.push(0x00, 0xFF, 0x2F, 0x00);
   out.push(...new TextEncoder().encode('MTrk'), ...u32(tempo.length), ...tempo);
   for (const t of tracks) {
@@ -1457,7 +1457,7 @@ function createEngine(ctx, opts = {}) {
 }
 
 // ===== app1.js =====
-// midigen app v3 — UI stile Songen sopra l'engine. Solo presentazione è INTERPRETAZIONE.
+// MIDIGEN app v3 — UI sopra l'engine.
 
 const $ = id => document.getElementById(id);
 const STEP = TICKS_PER_STEP;
@@ -1717,7 +1717,7 @@ function encodeMp3(buf) {
   if (e.length) parts.push(new Uint8Array(e.buffer, e.byteOffset, e.length));
   return new Blob(parts, { type: 'audio/mpeg' });
 }
-function fname() { return (S.name || 'midigen').replace(/\s+/g, '-').toLowerCase(); }
+function fname() { return (S.name || 'MIDIGEN').replace(/\s+/g, '-').toLowerCase(); }
 function encodeWav(buf) {
   const n = buf.length, ch = 2, sr = buf.sampleRate, bytes = 44 + n * ch * 2;
   const ab = new ArrayBuffer(bytes), v = new DataView(ab);
@@ -2300,7 +2300,7 @@ function vArrange() {
   $('screen').innerHTML = topBar('Turn your loop into a song', {}) + `
   <p class="dim">Keep your loop. Give it a beginning, a journey and an ending.</p>
   <div class="card"><b>Generate structure</b><div class="blocks purp" id="blkGen"></div>
-    <p class="dim">Let midigen shape your loop into a full song <span class="load" id="goGen">→</span></p></div>
+    <p class="dim">Let MIDIGEN shape your loop into a full song <span class="load" id="goGen">→</span></p></div>
   <div class="card"><b>Use premade template</b>
     <div class="row"><select id="tplSel">${['one-loop', 'pop', 'trap', 'edm'].map(t => `<option${t === S.tpl && !S.sections ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
     <div class="blocks teal" id="blkTpl"></div>
@@ -2508,7 +2508,7 @@ function openSettings() {
   sh.innerHTML = `<div class="sheetCard"><b>Settings</b>
   <div class="srow"><span>Volume</span><input type="range" id="sVol" min="0" max="125" value="${Math.round(S.settings.volume * 100)}"></div>
   <div class="srow"><span>Reverb</span><input type="range" id="sVerb" min="0" max="100" value="${Math.round(S.settings.verb * 100)}"></div>
-  <p class="dim">midigen · MIDI locale, zero cloud · BoduareLabs ©</p>
+  <p class="dim">MIDIGEN · MIDI locale, zero cloud · BoduareLabs ©</p>
   <button class="cta big" id="sheetX">Chiudi</button></div>`;
   $('sVol').oninput = e => { S.settings.volume = +e.target.value / 100; persistSettings(); };
   $('sVerb').oninput = e => { S.settings.verb = +e.target.value / 100; persistSettings(); };

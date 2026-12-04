@@ -1,10 +1,10 @@
 [🇬🇧 English](README.md) | [🇮🇹 Italiano](README.it.md) | [🇪🇸 Español](README.es.md) | [🇫🇷 Français](README.fr.md) | **🇩🇪 Deutsch**
 
-# ★ midigen
+# ★ MIDIGEN
 
-![midigen: Genre wählen, Feel-Rad drehen, MIDI exportieren](docs/screenshot-midigen.png)
+![MIDIGEN: Genre wählen, Feel-Rad drehen, MIDI exportieren](docs/screenshot-MIDIGEN.png)
 
-![midigen-Demo: erstellen, Akkorde anpassen, Piano-Roll spielen, exportieren](docs/demo-midigen.gif)
+![MIDIGEN-Demo: erstellen, Akkorde anpassen, Piano-Roll spielen, exportieren](docs/demo-MIDIGEN.gif)
 
 Lokaler MIDI-Generator: JS-Bibliothek ohne Abhängigkeiten + Offline-Mobile-App — 8 Style-Presets mit eigenen Sounds, Feel-Rad + Genres, Mixer, editierbare Piano-Roll, arrangierbare Sections, echte `.mid`-, MP3- und WAV-Exporte. Alle Daten bleiben auf deinem Gerät. Läuft auf **Mac, PC, iOS und Android**. ★ BoduareLabs ©.
 
@@ -13,13 +13,13 @@ Lokaler MIDI-Generator: JS-Bibliothek ohne Abhängigkeiten + Offline-Mobile-App 
 - 🎹 8 Style-Presets (Trap, Drill, Disco, PluggnB, House, Cinematic, Soul, Boombap) aus 21 integrierten Musik-Spezifikationen — mit Seed, deterministisch
 - 🎛 Feel-Rad + Genres mit Blend, Tempo/Key/Swing/Humanize, 4×4-Grid, Mixer (Fader, Mutes, Timbres), Sections mit Split/Extend, Piano-Roll mit Undo
 - 🎼 Editierbare Piano-Roll (Tap = hinzufügen/entfernen), echter `.mid`-Export + MP3 (Standard) oder WAV via WebAudio
-- 📚 JS-Bibliothek (`src/midigen/`): Progressionen, Drums, 808-Bass, Melodien, Arrangement, SMF-Writer — `npm test`, 100 Asserts
+- 📚 JS-Bibliothek (`src/MIDIGEN/`): Progressionen, Drums, 808-Bass, Melodien, Arrangement, SMF-Writer — `npm test`, 100 Asserts
 
 ## Schnellstart
 
 ```bash
-git clone https://github.com/xil686344-cpu/midigen.git
-cd midigen
+git clone https://github.com/xil686344-cpu/MIDIGEN.git
+cd MIDIGEN
 ```
 
 1. Öffne `index.html` (oder `python3 server.py`).

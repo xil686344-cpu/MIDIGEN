@@ -1,16 +1,16 @@
 // test/test.mjs — `npm test` (node) oppure caricato dal test-runner. 30 assert.
-import { nameToMidi, midiToName, scaleNotes, snapToScale, mulberry32 } from '../src/midigen/core.js';
-import { chordTones, degreeMinor, voiceLead } from '../src/midigen/chords.js';
-import { TRAP_LOOPS, TRAP_DURATIONS, DRILL_COLORS, SOUL_LOOPS, DARK_LOOPS, WAVY_LOOPS, CINEMATIC_LOOPS, EMOTIONS } from '../src/midigen/progressions.js';
-import { DRILL_HATS, applyStructure, vary, swingOffset, GHOST_VEL } from '../src/midigen/rhythm.js';
-import { trapKick, halfTimeSnare, drillHats, drillSnare, drillKick, fotfKick, offbeatHats, backbeatClap } from '../src/midigen/drums.js';
-import { discoBass, eightOEight, drillFill } from '../src/midigen/bass.js';
-import { genMemorable, counterMelody, aabaExpand } from '../src/midigen/melody.js';
-import { template, byEar } from '../src/midigen/arrangement.js';
-import { chorale, validateDoubling, DOUBLE_PAIRS } from '../src/midigen/orchestrate.js';
-import { mixCheck, eqMap } from '../src/midigen/mixcheck.js';
-import { writeMidi, parseMidi } from '../src/midigen/smf.js';
-import { generateSong, songToMidi, STYLES } from '../src/midigen/index.js';
+import { nameToMidi, midiToName, scaleNotes, snapToScale, mulberry32 } from '../src/MIDIGEN/core.js';
+import { chordTones, degreeMinor, voiceLead } from '../src/MIDIGEN/chords.js';
+import { TRAP_LOOPS, TRAP_DURATIONS, DRILL_COLORS, SOUL_LOOPS, DARK_LOOPS, WAVY_LOOPS, CINEMATIC_LOOPS, EMOTIONS } from '../src/MIDIGEN/progressions.js';
+import { DRILL_HATS, applyStructure, vary, swingOffset, GHOST_VEL } from '../src/MIDIGEN/rhythm.js';
+import { trapKick, halfTimeSnare, drillHats, drillSnare, drillKick, fotfKick, offbeatHats, backbeatClap } from '../src/MIDIGEN/drums.js';
+import { discoBass, eightOEight, drillFill } from '../src/MIDIGEN/bass.js';
+import { genMemorable, counterMelody, aabaExpand } from '../src/MIDIGEN/melody.js';
+import { template, byEar } from '../src/MIDIGEN/arrangement.js';
+import { chorale, validateDoubling, DOUBLE_PAIRS } from '../src/MIDIGEN/orchestrate.js';
+import { mixCheck, eqMap } from '../src/MIDIGEN/mixcheck.js';
+import { writeMidi, parseMidi } from '../src/MIDIGEN/smf.js';
+import { generateSong, songToMidi, STYLES } from '../src/MIDIGEN/index.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error('FAIL:', msg); } };

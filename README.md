@@ -1,10 +1,10 @@
 **🇬🇧 English** | [🇮🇹 Italiano](README.it.md) | [🇪🇸 Español](README.es.md) | [🇫🇷 Français](README.fr.md) | [🇩🇪 Deutsch](README.de.md)
 
-# ★ midigen
+# ★ MIDIGEN
 
-![midigen: pick a genre, spin the feel wheel, export MIDI](docs/screenshot-midigen.png)
+![MIDIGEN: pick a genre, spin the feel wheel, export MIDI](docs/screenshot-MIDIGEN.png)
 
-![midigen demo: create, tweak chords, play the piano roll, export](docs/demo-midigen.gif)
+![MIDIGEN demo: create, tweak chords, play the piano roll, export](docs/demo-MIDIGEN.gif)
 
 Local MIDI generator: zero-dependency JS library plus offline mobile app — 8 style presets with their own sonorities, feel wheel + genres, sound mixer, editable piano roll, arrange sections, real `.mid`, MP3 and WAV export. All data stays on your device. Runs on **Mac, PC, iOS and Android**. ★ BoduareLabs ©.
 
@@ -13,13 +13,13 @@ Local MIDI generator: zero-dependency JS library plus offline mobile app — 8 s
 - 🎹 8 style presets (trap, drill, disco, pluggnb, house, cinematic, soul, boombap) built from 21 built-in music specs — seeded and deterministic
 - 🎛 Feel wheel + genre browser with Blend, tempo/key/swing/humanize, 4×4 chord grid, sound mixer (faders, mutes, timbres), sections with split/extend, piano roll with undo
 - 🎼 Editable piano roll (tap = add/remove), real `.mid` export plus MP3 (default) or WAV, synthesized with WebAudio
-- 📚 JS library (`src/midigen/`): progressions, drums, 808 bass, melodies, arrangement, SMF writer — `npm test`, 100 asserts
+- 📚 JS library (`src/MIDIGEN/`): progressions, drums, 808 bass, melodies, arrangement, SMF writer — `npm test`, 100 asserts
 
 ## Quick start
 
 ```bash
-git clone https://github.com/xil686344-cpu/midigen.git
-cd midigen
+git clone https://github.com/xil686344-cpu/MIDIGEN.git
+cd MIDIGEN
 ```
 
 1. Open `index.html` (or `python3 server.py`).

@@ -19,7 +19,7 @@ export function writeMidi({ bpm = 140, tracks = [], timeSig = [4, 4] }) {
   // tempo track
   const mpq = Math.round(60000000 / bpm);
   let tempo = [0x00, 0xFF, 0x51, 0x03, (mpq >> 16) & 0xFF, (mpq >> 8) & 0xFF, mpq & 0xFF,
-    0x00, 0xFF, 0x58, 0x04, timeSig[0], 2, 24, 8, ...text(0x03, 'midigen')];
+    0x00, 0xFF, 0x58, 0x04, timeSig[0], 2, 24, 8, ...text(0x03, 'MIDIGEN')];
   tempo.push(0x00, 0xFF, 0x2F, 0x00);
   out.push(...new TextEncoder().encode('MTrk'), ...u32(tempo.length), ...tempo);
   for (const t of tracks) {

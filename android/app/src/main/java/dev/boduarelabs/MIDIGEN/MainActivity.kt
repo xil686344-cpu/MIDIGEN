@@ -1,13 +1,13 @@
-package dev.boduarelabs.midigen
+package dev.boduarelabs.MIDIGEN
 
 import android.app.Activity
 import android.os.Bundle
 import android.webkit.WebView
 import android.webkit.WebViewClient
 
-/** midigen (BoduareLabs) - WebView offline, zero dipendenze.
+/** MIDIGEN (BoduareLabs ©) - WebView offline, zero dipendenze.
  *  I file web stanno in android/app/src/main/assets/www/ (copiati da root con copy-www.sh).
- *  BoduareLabs (c) */
+ *  BoduareLabs © */
 class MainActivity : Activity() {
   private lateinit var w: WebView
   override fun onCreate(s: Bundle?) {
