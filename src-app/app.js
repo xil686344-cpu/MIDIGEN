@@ -32,13 +32,14 @@ const S = {
   leadExtra: [], leadDel: new Set(),
   view: 'create', shapeTab: 'notes',
   song: null, name: '', libId: null,
+  blend: null,
   playing: false, playPos: 0, loopMode: false, selSection: 0,
   pxStep: 7, pianoMode: 'draw', show: { lead: 1, chords: 1, bass: 1, drums: 1 },
   mix: null, timbres: null,
   undo: [], redo: [],
   lib: [], recent: [], hist: [7], histIdx: 0,
   exportRange: 'full', wantAudio: true, wantMidi: true, countIn: false, normalize: true,
-  settings: { volume: 0.9, verb: 0.16 },
+  settings: { volume: 0.9, verb: 0.16, audioFmt: 'mp3' },
 };
 function defMix() {
   const m = { master: { g: 0.9, clip: true } };
@@ -63,6 +64,7 @@ function buildSong() {
     tpl: S.tpl, mutes: null,
     chords: S.chordLib === 'auto' ? null : LIBS[S.chordLib],
     sections: S.sections,
+    blend: S.blend,
   });
   S.song.barChords = S.song.barChords.map((c, i) => (S.chordOv[i] != null ? S.chordOv[i] % chordSet().length : c % chordSet().length));
   if (!S.name) S.name = loopName(S.seed * 7 + S.style.length);
@@ -111,7 +113,18 @@ function sliceBars(evs, b0, b1) {
 }
 function songSec() { return S.song.totalBars * 16 * STEP / 480 / S.song.bpm * 60; }
 function fmtTime(s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
-function timbresFor() { return S.timbres || { bass: STYLE_SOUND[S.style].bass, lead: STYLE_SOUND[S.style].lead, chords: STYLE_SOUND[S.style].chords, kit: STYLE_SOUND[S.style].kit === 'B' ? 'Kit B' : 'Kit A' }; }
+function blendMembers() { return (S.song.blend && S.song.blend.length > 1) ? S.song.blend : [S.style]; }
+function styleLabel() { const m = S.song.blend; return m && m.length > 1 ? m.join(' + ') : S.song.style; }
+function timbresFor() {
+  if (S.timbres) return S.timbres;
+  const M = blendMembers();
+  if (M.length < 2) { const g = STYLE_SOUND[S.style]; return { bass: g.bass, lead: g.lead, chords: g.chords, kit: g.kit === 'B' ? 'Kit B' : 'Kit A' }; }
+  const r = mulberry32(S.seed * 31 + 7);
+  const pk = () => M[Math.floor(r() * M.length)];
+  const g = s => STYLE_SOUND[s];
+  const b = g(pk()), l = g(pk()), c = g(pk()), k = g(pk());
+  return { bass: b.bass, lead: l.lead, chords: c.chords, kit: k.kit === 'B' ? 'Kit B' : 'Kit A' };
+}
 
 // ---------- audio ----------
 let AC = null, ENG = null, schedTimer = null, redrawTimer = null;
@@ -197,7 +210,7 @@ function exportMidi() {
   download(URL.createObjectURL(new Blob([bytes], { type: 'audio/midi' })), fname() + '.mid');
   toast(`MIDI: ${bytes.length} B · ${effBpm()} BPM · ${evs.length} eventi`);
 }
-async function exportWav() {
+async function exportAudio() {
   toast('Render audio…');
   const bpm = effBpm(), spt = 60 / bpm / 480;
   let evs = allEvents();
@@ -217,8 +230,41 @@ async function exportWav() {
     for (let ch = 0; ch < buf.numberOfChannels; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i += 7) peak = Math.max(peak, Math.abs(d[i])); }
     if (peak > 0.01) { const g = Math.min(4, 0.92 / peak); for (let ch = 0; ch < buf.numberOfChannels; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] *= g; } }
   }
-  download(URL.createObjectURL(new Blob([encodeWav(buf)], { type: 'audio/wav' })), fname() + '.wav');
-  toast(`WAV: ${endSec.toFixed(1)}s · 44.1kHz stereo`);
+  const fmt = S.settings.audioFmt || 'mp3';
+  if (fmt === 'mp3' && typeof lamejs !== 'undefined') {
+    const t0 = performance.now();
+    const blob = encodeMp3(buf);
+    download(URL.createObjectURL(blob), fname() + '.mp3');
+    const kb = Math.round(blob.size / 1024);
+    toast(`MP3: ${kb} KB · ${endSec.toFixed(1)}s`);
+    logExport(`MP3 128kbps · ${kb} KB · ${endSec.toFixed(1)}s · codifica ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+  } else {
+    if (fmt === 'mp3') toast('Encoder MP3 mancante: uso WAV');
+    download(URL.createObjectURL(new Blob([encodeWav(buf)], { type: 'audio/wav' })), fname() + '.wav');
+    toast(`WAV: ${endSec.toFixed(1)}s · 44.1kHz stereo`);
+    logExport(`WAV 16bit · ${endSec.toFixed(1)}s · 44.1kHz stereo`);
+  }
+}
+function logExport(msg) { const el = $('exportLog'); if (el) el.textContent = msg; }
+function encodeMp3(buf) {
+  const sr = buf.sampleRate;
+  const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+  const enc = new lamejs.Mp3Encoder(2, sr, 128);
+  const NS = 1152, parts = [];
+  const li = new Int16Array(NS), ri = new Int16Array(NS);
+  for (let i = 0; i < L.length; i += NS) {
+    const m = Math.min(NS, L.length - i);
+    li.fill(0); ri.fill(0);
+    for (let j = 0; j < m; j++) {
+      li[j] = Math.max(-1, Math.min(1, L[i + j])) * 32767;
+      ri[j] = Math.max(-1, Math.min(1, R[i + j])) * 32767;
+    }
+    const d = enc.encodeBuffer(li, ri);
+    if (d.length) parts.push(new Uint8Array(d.buffer, d.byteOffset, d.length));
+  }
+  const e = enc.flush();
+  if (e.length) parts.push(new Uint8Array(e.buffer, e.byteOffset, e.length));
+  return new Blob(parts, { type: 'audio/mpeg' });
 }
 function fname() { return (S.name || 'midigen').replace(/\s+/g, '-').toLowerCase(); }
 function encodeWav(buf) {
@@ -241,10 +287,10 @@ function loadJSON(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); 
 function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function persistLib() { saveJSON('midigen.lib.v1', S.lib); }
 function persistSettings() { saveJSON('midigen.set.v1', S.settings); }
-function snap() { return { name: S.name, style: S.style, seed: S.seed, key: S.key, mode: S.mode, swing: S.swing, human: S.human, tpl: S.tpl, sections: S.sections ? JSON.parse(JSON.stringify(S.sections)) : null, date: Date.now() }; }
+function snap() { return { name: S.name, style: S.style, blend: S.blend ? [...S.blend] : null, seed: S.seed, key: S.key, mode: S.mode, swing: S.swing, human: S.human, tpl: S.tpl, sections: S.sections ? JSON.parse(JSON.stringify(S.sections)) : null, date: Date.now() }; }
 function applySnap(s) {
   const was = S.playing; if (was) stopPlay();
-  Object.assign(S, { name: s.name, style: s.style, seed: s.seed, key: s.key, mode: s.mode, swing: s.swing, human: s.human, tpl: s.tpl, sections: s.sections, chordOv: {}, leadExtra: [], leadDel: new Set(), timbres: null, mix: defMix(), selSection: 0, loopMode: false });
+  Object.assign(S, { name: s.name, style: s.style, blend: s.blend ? [...s.blend] : null, seed: s.seed, key: s.key, mode: s.mode, swing: s.swing, human: s.human, tpl: s.tpl, sections: s.sections, chordOv: {}, leadExtra: [], leadDel: new Set(), timbres: null, mix: defMix(), selSection: 0, loopMode: false });
   buildSong();
   if (was) playSong();
 }
@@ -335,7 +381,7 @@ function vCreate() {
   const inLib = S.libId && S.lib.some(e => e.id === S.libId);
   $('screen').innerHTML = `
   <div class="top"><div><div class="name" id="loopName">${S.name}</div>
-    <div class="sub">${S.song.style} · ${S.key.replace('1', '')} ${S.mode} · ${effBpm()} BPM</div></div>
+    <div class="sub">${styleLabel()} · ${S.key.replace('1', '')} ${S.mode} · ${effBpm()} BPM</div></div>
     <div class="sp"></div><button class="cta" id="topExport">Export</button><button class="iconbtn" id="gearBtn">⚙</button></div>
   <div class="card hero"><canvas id="rings" width="340" height="300"></canvas>
     <button class="pill" id="toSong">Turn into song</button></div>
@@ -502,7 +548,7 @@ function drawBlob() {
     let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += Math.PI * 2;
     const i = Math.round(a / (Math.PI * 2) * GENRES.length) % GENRES.length;
     keepPlaying(() => {
-      S.style = GENRES[i][0]; S.name = ''; S.libId = null; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear();
+      S.style = GENRES[i][0]; S.blend = null; S.name = ''; S.libId = null; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear();
       S.timbres = null; S.mix = defMix(); buildSong(); render();
     });
   };
@@ -518,24 +564,36 @@ const GBLURB = {
 function vGenres() {
   $('screen').innerHTML = topBar('Style', { right: `<button class="iconbtn" id="styleX">✕</button>` }) + `
   <div class="seg bigseg"><button id="toFeel">Feel</button><button class="on">Genres</button></div>
-  <h2 class="hero2">Choose genres.<br>Make music.</h2>
+  <div class="row between"><h2 class="hero2" style="margin:0">Choose genres.<br>Make music.</h2>
+    <button class="pill${S.blend ? ' on' : ''}" id="blendPill">${S.blend ? `Blend (${S.blend.length})` : '+ Blend'}</button></div>
   <div class="search"><input id="gSearch" placeholder="Search genres" value="${S._gq || ''}"></div>
+  ${S.blend ? `<p class="dim">Tocca i generi per aggiungerli al mix — il loop nasce dalla fusione.</p>` : ''}
   <div class="grid2" id="gGrid"></div>
   <div class="row sticky"><button class="chip big2" id="newVar2">✨ New variation</button>
     <button class="cta big2" id="useLoop2">Use this loop</button></div>`;
   const draw = () => {
     const q = ($('gSearch').value || '').toLowerCase();
     $('gGrid').innerHTML = GENRES.filter(g => (g[1] + g[2] + (GBLURB[g[0]] || '')).toLowerCase().includes(q))
-      .map(g => `<div class="gcard${g[0] === S.style ? ' on' : ''}" data-g="${g[0]}">
+      .map(g => {
+        const sel = S.blend ? S.blend.includes(g[0]) : g[0] === S.style;
+        return `<div class="gcard${sel ? ' on' : ''}${sel && S.blend ? ' blend' : ''}" data-g="${g[0]}">
         <span class="dot" style="background:${TCOL[Object.keys(TCOL)[GENRES.indexOf(g) % 4]]}"></span>
-        <div><b>${g[1]}</b><small>${GBLURB[g[0]]}</small></div></div>`).join('');
+        <div><b>${g[1]}</b><small>${GBLURB[g[0]]}</small></div></div>`;
+      }).join('');
     $('gGrid').querySelectorAll('.gcard').forEach(el => el.onclick = () => keepPlaying(() => {
-      S.style = el.dataset.g; S.name = ''; S.libId = null; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear();
+      const g = el.dataset.g;
+      if (S.blend) {
+        const i = S.blend.indexOf(g);
+        if (i >= 0) S.blend.splice(i, 1); else S.blend.push(g);
+        if (!S.blend.length) S.blend = null; else S.style = S.blend[0];
+      } else S.style = g;
+      S.name = ''; S.libId = null; S.chordOv = {}; S.leadExtra = []; S.leadDel.clear();
       S.timbres = null; S.mix = defMix(); buildSong(); render();
     }));
   };
   $('gSearch').oninput = draw;
   draw();
+  $('blendPill').onclick = () => { S.blend = S.blend ? null : [S.style]; render(); };
   $('styleX').onclick = () => go('create');
   $('toFeel').onclick = () => { S.view = 'style'; render(); };
   $('newVar2').onclick = () => keepPlaying(() => { newVariation(); buildSong(); render(); });
@@ -821,7 +879,7 @@ function vSong() {
   const inLib = S.libId && S.lib.some(e => e.id === S.libId);
   $('screen').innerHTML = `
   <div class="top"><div><div class="name">${S.name}</div>
-    <div class="sub">${inLib ? '✓ In Library' : 'Not in library'} · ${S.song.style}</div></div>
+    <div class="sub">${inLib ? '✓ In Library' : 'Not in library'} · ${styleLabel()}</div></div>
     <div class="sp"></div><button class="iconbtn" id="libT">▾</button></div>
   <p class="dim">LOOPS · TAP TO LOAD ONE</p>
   <div class="row"><div class="loopart"><canvas id="loopCv" width="64" height="64"></canvas></div>
@@ -920,13 +978,15 @@ function drawSecs() {
 // ---------- EXPORT ----------
 function vExport() {
   $('screen').innerHTML = topBar('Export', {}) + `
-  <div class="center"><b>${S.name}</b><br><span class="dim">${S.song.style} · ${S.key.replace('1', '')} ${S.mode}, ${effBpm()} BPM</span></div>
+  <div class="center"><b>${S.name}</b><br><span class="dim">${styleLabel()} · ${S.key.replace('1', '')} ${S.mode}, ${effBpm()} BPM</span></div>
   <div class="seg bigseg"><button data-r="full" class="${S.exportRange === 'full' ? 'on' : ''}">Full Song</button><button data-r="loop" class="${S.exportRange === 'loop' ? 'on' : ''}">One Loop</button></div>
   <div class="card center"><canvas id="expCv" width="120" height="120"></canvas><br>
     <button class="iconbtn big" id="expPlay"><span class="playIco">▶</span></button></div>
   <div class="card"><div class="row between"><span>🎵 Audio File</span>
     <button class="toggle${S.wantAudio ? ' on' : ''}" id="tAudio"></button></div>
     <p class="dim">Share with your friends or build a song around the audio sample.</p>
+    <div class="row"><div class="seg sm" id="fmtSeg"><button data-f="mp3" class="${S.settings.audioFmt === 'mp3' ? 'on' : ''}">MP3</button><button data-f="wav" class="${S.settings.audioFmt === 'wav' ? 'on' : ''}">WAV</button></div>
+      <span class="dim">MP3 leggero · WAV senza perdita</span></div>
     <div class="setrow" id="aSet" hidden><span>Reverb</span><input type="range" id="aVerb" min="0" max="100" value="${Math.round(S.settings.verb * 100)}"><span>Normalize</span><button class="toggle${S.normalize ? ' on' : ''}" id="tNorm"></button></div>
     <button class="linklike" id="aSetB">Settings</button></div>
   <div class="card"><div class="row between"><span>🎹 MIDI File</span>
@@ -950,8 +1010,9 @@ function vExport() {
   $('doExport').onclick = async () => {
     if (!S.wantAudio && !S.wantMidi) { toast('Seleziona almeno un file'); return; }
     if (S.wantMidi) exportMidi();
-    if (S.wantAudio) await exportWav();
+    if (S.wantAudio) await exportAudio();
   };
+  document.querySelectorAll('#fmtSeg [data-f]').forEach(b => b.onclick = () => { S.settings.audioFmt = b.dataset.f; persistSettings(); render(); });
 }
 function drawExpCv() {
   const c = $('expCv'); if (!c) return;
@@ -1004,7 +1065,7 @@ function openSettings() {
 // ---------- boot ----------
 export function bootApp() {
   S.lib = loadJSON('midigen.lib.v1', []);
-  S.settings = { volume: 0.9, verb: 0.16, ...loadJSON('midigen.set.v1', {}) };
+  S.settings = { volume: 0.9, verb: 0.16, audioFmt: 'mp3', ...loadJSON('midigen.set.v1', {}) };
   S.mix = defMix();
   shell();
   buildSong();
