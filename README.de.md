@@ -6,12 +6,12 @@
 
 ![midigen-Demo: erstellen, Akkorde anpassen, Piano-Roll spielen, exportieren](docs/demo-midigen.gif)
 
-Lokaler MIDI-Generator aus Songen-Spezifikationen: JS-Bibliothek ohne Abhängigkeiten + Offline-Mobile-App — Presets für Trap, Drill, Disco, PluggnB, House, Cinematic, Soul und Boombap, Feel-Rad, editierbare Piano-Roll, echte `.mid`- und WAV-Exporte. Alle Daten bleiben auf deinem Gerät. Läuft auf **Mac, PC, iOS und Android**. ★ BoduareLabs ©.
+Lokaler MIDI-Generator aus Songen-Spezifikationen: JS-Bibliothek ohne Abhängigkeiten + Offline-Mobile-App — 8 Style-Presets mit eigenen Sounds, Feel-Rad + Genres, Mixer, editierbare Piano-Roll, arrangierbare Sections, echte `.mid`- und WAV-Exporte. Alle Daten bleiben auf deinem Gerät. Läuft auf **Mac, PC, iOS und Android**. ★ BoduareLabs ©.
 
 ## Funktionen
 
 - 🎹 8 Style-Presets (Trap, Drill, Disco, PluggnB, House, Cinematic, Soul, Boombap) aus 21 Songen-Spezifikationen — mit Seed, deterministisch
-- 🎛 Feel-Rad, Tempo/Key/Swing/Humanize, 4×4-Grid zum Neu-Erzeugen der Akkorde, Arrange-Templates mit Mutes
+- 🎛 Feel-Rad + Genres, Tempo/Key/Swing/Humanize, 4×4-Grid, Mixer (Fader, Mutes, Timbres), Sections mit Split/Extend, Piano-Roll mit Undo
 - 🎼 Editierbare Piano-Roll (Tap = hinzufügen/entfernen), echter `.mid`-Export + WAV via WebAudio
 - 📚 JS-Bibliothek (`src/midigen/`): Progressionen, Drums, 808-Bass, Melodien, Arrangement, SMF-Writer — `npm test`, 100 Asserts
 
