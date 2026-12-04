@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>midigen demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: left; max-width: 560px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p { color: #555; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  select, input { font-size: 1rem; padding: 6px; max-width: 100%; }
+  button { font-size: 1rem; padding: 8px 14px; cursor: pointer; }
+  pre { background: #f4f4f4; padding: 10px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; font-size: .85rem; }
+  a.dl { display: inline-block; margin-top: 10px; font-size: 1.05rem; }
+</style>
+<h1>midigen demo</h1>
+<p>Genera un .mid dai preset (stesse spec di <code>docs/specs</code>). Apri con un DAW.</p>
+<div class="row">
+  <label>Stile <select id="styleSel"></select></label>
+  <label>Seed <input id="seedInput" type="number" value="7" style="width:5em"></label>
+  <button id="goBtn">Genera .mid</button>
+</div>
+<pre id="logEl">…</pre>
+<script type="module">
+import { generateSong, songToMidi, STYLES } from './src/midigen/index.js';
+const sel = document.getElementById('styleSel');
+for (const s of Object.keys(STYLES)) sel.add(new Option(s, s));
+document.getElementById('goBtn').onclick = () => {
+  const song = generateSong(sel.value, { seed: +document.getElementById('seedInput').value || 7 });
+  const bytes = songToMidi(song);
+  const old = document.querySelector('a.dl'); if (old) old.remove();
+  const a = document.createElement('a');
+  a.className = 'dl';
+  a.href = URL.createObjectURL(new Blob([bytes], { type: 'audio/midi' }));
+  a.download = song.style + '.mid';
+  a.textContent = '⬇ Scarica ' + song.style + '.mid';
+  document.body.appendChild(a);
+  document.getElementById('logEl').textContent =
+    `${song.style}: ${song.prog}, ${song.bpm} BPM\n` +
+    `bar=${song.sections.reduce((x, s) => x + s.bars, 0)} ` +
+    `lead=${song.tracks.lead.length} accordi=${song.tracks.chords.length} ` +
+    `basso=${song.tracks.bass.length} batteria=${song.tracks.drums.length}`;
+};
+</script>
